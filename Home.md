@@ -1,15 +1,11 @@
-Welcome to the Dockge wiki!
+# Dockgeek v2 wiki
 
-## How to contribute to this wiki?
+Welcome to the [Dockgeek](https://github.com/one-zero-eight/dockgeek) wiki. Dockgeek manages Docker Compose stacks as ordinary files on your host.
 
-TODO
+- [Install Dockgeek v2](https://github.com/one-zero-eight/dockgeek#quick-start): `ghcr.io/one-zero-eight/dockgeek:2.0.0` (or the moving v2 tag `:2`), with deployment files under `/opt/dockgeek`.
+- [Migrate from Dockge](https://github.com/one-zero-eight/dockgeek#migrate-an-existing-dockge-installation): back up and retain persistent data and the user-owned `/opt/stacks` directory; see the README for authentication continuity and data-path changes.
+- [Contribute](https://github.com/one-zero-eight/dockgeek/blob/master/CONTRIBUTING.md) or [report a vulnerability privately](https://github.com/one-zero-eight/dockgeek/security/advisories/new).
 
-## History
+## Attribution
 
-
-[![Star History Chart](https://api.star-history.com/svg?repos=louislam/dockge&type=Date)](https://star-history.com/#louislam/dockge&Date)
-
-* (2025-03-30) ⭐Star: 15,783 🐳DockerPull: 4,506,743
-* (2023-12-29) ⭐Star: 4,850 🐳DockerPull: 110,688
-* (2023-12-05) ⭐Star: 3,917 🐳DockerPull: 41,955
-* (2023-11-23) ⭐Star: 2,288 🐳DockerPull: 11,831
+This wiki was imported from the [Dockge wiki](https://github.com/louislam/dockge/wiki), originally authored by Louis Lam and its contributors. Its original git history is retained in this wiki repository. Dockgeek is distributed under the [MIT License](https://github.com/one-zero-eight/dockgeek/blob/master/LICENSE), including the original Copyright (c) 2023 Louis Lam notice.
