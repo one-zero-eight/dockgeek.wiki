@@ -15,7 +15,6 @@
   - [Edit project files](Working-with-Projects#edit-project-files)
   - [GitOps for project files](Working-with-Projects#gitops-for-project-files)
   - [YAML and JSON schema checks](Working-with-Projects#yaml-and-json-schema-checks)
-    - [Example: validate a settings file](Working-with-Projects#example-validate-a-settings-file)
 - [File Manager](File-Manager) — enable access to a restricted, explicitly mounted directory.
 - [Multiple Hosts](Multiple-Hosts) — connect other Docker hosts using agent credentials.
 - [Authentication and Recovery](Authentication-and-Recovery) — administrator setup, secrets, and access recovery.

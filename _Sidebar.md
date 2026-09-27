@@ -15,7 +15,6 @@
   - [Edit project files](https://github.com/one-zero-eight/dockgeek/wiki/Working-with-Projects#edit-project-files)
   - [GitOps for project files](https://github.com/one-zero-eight/dockgeek/wiki/Working-with-Projects#gitops-for-project-files)
   - [YAML and JSON schema checks](https://github.com/one-zero-eight/dockgeek/wiki/Working-with-Projects#yaml-and-json-schema-checks)
-    - [Example: validate a settings file](https://github.com/one-zero-eight/dockgeek/wiki/Working-with-Projects#example-validate-a-settings-file)
 - [File Manager](https://github.com/one-zero-eight/dockgeek/wiki/File-Manager)
 - [Authentication and Recovery](https://github.com/one-zero-eight/dockgeek/wiki/Authentication-and-Recovery)
 - [Multiple Hosts](https://github.com/one-zero-eight/dockgeek/wiki/Multiple-Hosts)
