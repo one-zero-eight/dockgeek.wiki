@@ -32,9 +32,11 @@ Use **Save** to save your changes without running Compose, or **Save & Up** to s
 
 ## GitOps for project files
 
-GitOps is configured and used in the **project editor**, not the optional file manager. Connect a project to its Git repository, then configure credentials separately for that repository: use an HTTPS access token scoped to the repository or an SSH deploy key with the required read/write access. Keep credentials out of Compose files and Git commits; protect and back up Dockgeek's persistent data directory.
+GitOps operates from the **project editor**, not the optional file manager. Initialize a Git repository in `/opt/projects` (covering all projects) or in an existing individual project folder. Create an initial commit, configure a single HTTPS or SSH push remote, and set the branch's upstream before editing in Dockgeek. A new project can be created in Git only when `/opt/projects` itself is a repository. Mount the repository's `.git` directory into the Dockgeek container along with the project files.
 
-Preview changes before confirming a pull or push. Saving a file ignored by Git still writes it locally, but it does **not** add it to a Git commit. When committing, Dockgeek scopes changes to the selected project's files rather than committing unrelated files elsewhere in the repository. Review the preview and resolve any unexpected changes before confirming, particularly if you also edit the files outside Dockgeek.
+In **Settings → Security → Git credentials**, select the owning agent and enter an existing project name to configure a repository-scoped HTTPS username/token or SSH private key. For SSH, provide a trusted `known_hosts` file to the owning container; host verification is mandatory. The credential directory defaults to `~/.config/dockgeek/git-credentials` in the owning container, **outside** the application data and projects directories: mount it persistently and protect it. Alternatively set `DOCKGEEK_GIT_CREDENTIALS_DIR` to a persistent, private directory outside those roots. Do not put tokens or private keys in Compose files or Git.
+
+On **Save** or **Save & Up**, review the proposed create/modify/delete diffs, then confirm. Dockgeek commits and pushes only project-editor files from this action; ignored files are saved locally without being committed. Save & Up deploys after a successful push. If there are only ignored changes, it saves (and optionally deploys) without a commit or push. The optional file manager, project deletion, settings and terminal changes do not trigger GitOps. If a push fails, files and a local commit may remain; reconcile the repository before retrying. Dockgeek does not pull automatically.
 
 ## YAML and JSON schema checks
 
