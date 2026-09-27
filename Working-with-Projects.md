@@ -28,11 +28,11 @@ Open a managed project and choose **Edit Project**. The tabs let you edit the Co
 
 The project's `.env` is edited in its own tab and is saved alongside the Compose file. Use it for Compose variable substitution. A separate `app.env` is just an additional file: explicitly reference it from the Compose configuration (for example with a service's `env_file`) if a container should receive its values. Under **Settings → Global Env**, you can also maintain `/opt/projects/global.env` (or the equivalent file in your configured projects directory). If it exists, Dockgeek passes both the global file and an existing project `.env` to Compose, with the project file last.
 
-Use **Save** to save your changes without running Compose, or **Deploy** to save and run the project. Dockgeek can also start, stop, restart, and update projects, inspect their services and containers, follow logs, and open a terminal in a running container.
+Use **Save** to save your changes without running Compose, or **Save & Up** to save and run `docker compose up`. Dockgeek can also start, stop, restart, and update projects, inspect their services and containers, follow logs, and open a terminal in a running container.
 
 ## YAML and JSON schema checks
 
-The Compose editor includes a bundled Compose specification schema for suggestions and validation. Additional `.yaml`, `.yml`, and `.json` tabs support syntax highlighting, formatting, completions, and validation against an **explicitly declared** JSON Schema. An explicit schema on a Compose file replaces the bundled default for that file. These are editor checks; Docker Compose still decides whether a deployment is valid.
+The Compose editor includes a bundled Compose specification schema for suggestions and validation. Additional `.yaml`, `.yml`, and `.json` tabs support syntax highlighting, formatting, completions, and validation against an **explicitly declared** JSON Schema. An explicit schema on a Compose file replaces the bundled default for that file. These are editor checks; Docker Compose still decides whether the project can start.
 
 For YAML, declare a schema with a top-level `$schema` key or a YAML language-server comment:
 
@@ -54,4 +54,4 @@ The schema may be JSON or YAML; relative paths resolve from the edited file. Put
 
 Remote schemas must be HTTPS. URLs under `https://raw.githubusercontent.com/` are allowed by default; to use another public HTTPS host/path, add its URL prefix (ending in `/`, one per line) under **Settings → General → Editor schema allowed prefixes**. Private or local-network addresses, HTTP, and arbitrary remote URLs are not permitted. Both the project editor and the optional [File Manager](File-Manager) can use schema-aware YAML/JSON editing; local schema resolution remains limited to the configured projects directory.
 
-See [Troubleshooting](Troubleshooting) if a project is missing or fails to deploy.
+See [Troubleshooting](Troubleshooting) if a project is missing or fails to start.
