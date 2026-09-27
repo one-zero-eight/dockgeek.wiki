@@ -1,5 +1,6 @@
-- [Home](https://github.com/one-zero-eight/dockgeek/wiki)
-- [Troubleshooting](https://github.com/one-zero-eight/dockgeek/wiki/Troubleshooting)
+[Home](https://github.com/one-zero-eight/dockgeek/wiki)
+
+[Troubleshooting](https://github.com/one-zero-eight/dockgeek/wiki/Troubleshooting)
 
 ## Getting started
 
