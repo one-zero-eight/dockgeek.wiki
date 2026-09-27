@@ -57,6 +57,26 @@ If both are present, the top-level `$schema` takes precedence. For JSON, use `$s
 }
 ```
 
+### Example: validate a settings file
+
+Create `/opt/projects/example/settings.schema.json` on the host (schema files are not shown as editor tabs with the default filename patterns):
+
+```json
+{
+  "type": "object",
+  "required": ["app_name"],
+  "properties": {
+    "app_name": {
+      "type": "string",
+      "description": "Name shown by the application"
+    }
+  },
+  "additionalProperties": false
+}
+```
+
+In the same project, open `settings.yaml` or `settings.json` in the Dockgeek editor and use the `$schema: ./settings.schema.json` declaration shown above (or the YAML comment alternative). `app_name: demo` passes validation. If you change it to `app_name: 123`, the editor flags a type error because the schema requires a string; removing `app_name` or adding an unknown field also produces a diagnostic. The schema supplies completion suggestions and information about fields while editing. **Save** writes the file; the schema does not change its contents or automatically pass it to a container—reference the config file from your Compose setup if the application needs it.
+
 The schema may be JSON or YAML; relative paths resolve from the edited file. Put local schemas inside the configured projects directory (including alongside the edited project); schema files must be UTF-8 regular files of at most 1 MiB, and schema symlinks are not supported. A missing or rejected schema produces an editor diagnostic.
 
 Remote schemas must be HTTPS. URLs under `https://raw.githubusercontent.com/` are allowed by default; to use another public HTTPS host/path, add its URL prefix (ending in `/`, one per line) under **Settings → General → Editor schema allowed prefixes**. Private or local-network addresses, HTTP, and arbitrary remote URLs are not permitted. Both the project editor and the optional [File Manager](File-Manager) can use schema-aware YAML/JSON editing; local schema resolution remains limited to the configured projects directory.
