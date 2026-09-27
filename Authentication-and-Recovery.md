@@ -26,6 +26,8 @@ import { betterAuth } from "better-auth";
 import { genericOAuth } from "better-auth/plugins";
 import { appDatabase } from "/app/backend/auth";
 
+export const dockgeekLoginProviders = [{ id: "pocket-id", label: "Pocket ID" }];
+
 export default betterAuth({
     database: appDatabase(),
     baseURL: process.env.BETTER_AUTH_URL,
@@ -43,7 +45,7 @@ export default betterAuth({
 
 Set `BETTER_AUTH_URL=https://dockgeek.example.com` and provide `POCKET_ID_CLIENT_ID` and `POCKET_ID_CLIENT_SECRET` privately (not in Git). Replace the discovery URL with your Pocket ID issuer's URL. Keep the `email` scope; Better Auth needs the returned email to create a user. The [Pocket ID client instructions](https://pocket-id.org/docs/client-examples/blinko) describe the callback and discovery pattern.
 
-To start sign-in, a custom UI can call `authClient.signIn.social({ provider: "pocket-id", callbackURL: "/" })`. The stock login page has no OIDC button, so the configuration alone does not make OIDC sign-in available there. An OIDC user has no Dockgeek administrator access by default. While signed in, the first user can claim it through the one-time `/setup?claim=...` URL; afterward, the superadmin can promote users in **Settings → Security**.
+The `dockgeekLoginProviders` export adds a Pocket ID button to the login and initial setup pages; its ID must match the Generic OAuth `providerId`. Remove it if you want to provide your own sign-in UI instead. Password sign-in remains available while `emailAndPassword.enabled` is `true`. An OIDC user has no Dockgeek administrator access by default. The first user can sign in with Pocket ID and claim access using the one-time `/setup?claim=...` URL; afterward, the superadmin can promote users in **Settings → Security**.
 
 ## Recover administrator access
 
