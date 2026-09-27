@@ -34,14 +34,21 @@ Use **Save** to save your changes without running Compose, or **Save & Up** to s
 
 The Compose editor includes a bundled Compose specification schema for suggestions and validation. Additional `.yaml`, `.yml`, and `.json` tabs support syntax highlighting, formatting, completions, and validation against an **explicitly declared** JSON Schema. An explicit schema on a Compose file replaces the bundled default for that file. These are editor checks; Docker Compose still decides whether the project can start.
 
-For YAML, declare a schema with a top-level `$schema` key or a YAML language-server comment:
+For YAML, the simplest option is a top-level `$schema` key:
+
+```yaml
+$schema: ./settings.schema.json
+app_name: demo
+```
+
+A YAML language-server comment also works if you cannot add a `$schema` key to the document:
 
 ```yaml
 # yaml-language-server: $schema=./settings.schema.json
 app_name: demo
 ```
 
-For JSON, use `$schema` in the document:
+If both are present, the top-level `$schema` takes precedence. For JSON, use `$schema` in the document:
 
 ```json
 {
