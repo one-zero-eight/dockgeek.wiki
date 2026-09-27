@@ -30,6 +30,12 @@ The project's `.env` is edited in its own tab and is saved alongside the Compose
 
 Use **Save** to save your changes without running Compose, or **Save & Up** to save and run `docker compose up`. Dockgeek can also start, stop, restart, and update projects, inspect their services and containers, follow logs, and open a terminal in a running container.
 
+## GitOps for project files
+
+GitOps is configured and used in the **project editor**, not the optional file manager. Connect a project to its Git repository, then configure credentials separately for that repository: use an HTTPS access token scoped to the repository or an SSH deploy key with the required read/write access. Keep credentials out of Compose files and Git commits; protect and back up Dockgeek's persistent data directory.
+
+Preview changes before confirming a pull or push. Saving a file ignored by Git still writes it locally, but it does **not** add it to a Git commit. When committing, Dockgeek scopes changes to the selected project's files rather than committing unrelated files elsewhere in the repository. Review the preview and resolve any unexpected changes before confirming, particularly if you also edit the files outside Dockgeek.
+
 ## YAML and JSON schema checks
 
 The Compose editor includes a bundled Compose specification schema for suggestions and validation. Additional `.yaml`, `.yml`, and `.json` tabs support syntax highlighting, formatting, completions, and validation against an **explicitly declared** JSON Schema. An explicit schema on a Compose file replaces the bundled default for that file. These are editor checks; Docker Compose still decides whether the project can start.
