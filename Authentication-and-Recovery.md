@@ -11,7 +11,7 @@ Set `BETTER_AUTH_URL` to your external origin if the URL in the logs must point 
 
 ## OIDC sign-in example (Pocket ID)
 
-Dockgeek uses [Better Auth](https://www.better-auth.com/), **not Auth.js**. Unlike upstream Dockge, Dockgeek can load a custom Better Auth configuration via `BETTER_AUTH_CONFIG`. [Better Auth's Generic OAuth plugin](https://better-auth.com/docs/plugins/generic-oauth) supports OIDC discovery; the sign-in redirect and callback generation have been tested with Dockgeek's installed version. This is an integration example, **not** a built-in SSO button or a tested end-to-end Pocket ID deployment. LDAP requires a separate integration or an LDAP-to-OIDC bridge.
+Dockgeek uses [Better Auth](https://www.better-auth.com/), **not Auth.js**. Unlike upstream Dockge, Dockgeek can load a custom Better Auth configuration via `BETTER_AUTH_CONFIG`. [Better Auth's Generic OAuth plugin](https://better-auth.com/docs/plugins/generic-oauth) supports OIDC discovery; OIDC discovery, sign-in, callback, and session creation have been tested against a local mock provider with Dockgeek's installed version. This is an integration example, **not** a built-in SSO button or a tested live Pocket ID deployment. LDAP requires a separate integration or an LDAP-to-OIDC bridge.
 
 Create a Pocket ID OIDC client with redirect URI `https://dockgeek.example.com/api/auth/callback/pocket-id` and copy its client ID and secret. Mount a custom config inside the Dockgeek container (for example `/app/pocket-id-auth.ts`) and set `BETTER_AUTH_CONFIG=/app/pocket-id-auth.ts`. In that file, use:
 
