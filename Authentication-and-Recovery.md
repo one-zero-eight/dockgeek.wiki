@@ -11,7 +11,9 @@ Set `BETTER_AUTH_URL` to your external origin if the URL in the logs must point 
 
 ## Grant administrator access
 
-The first administrator uses the one-time claim URL. Afterward, an existing administrator can open **Settings → Security → Administrator accounts** to view registered accounts and promote another account. Promotion grants full access to projects, agents, settings, terminals, and files; there is currently no limited user role. Only an existing administrator can promote, and a new account has no Dockgeek access until promoted. Confirm the person's identity before granting access. The promoted user should sign in again (or reload) to establish an authorized connection.
+The first person to use the one-time claim URL becomes the **superadmin**. Only the superadmin can open **Settings → Security → Administrator accounts** to view registered accounts and promote another account. Promotion grants administrator access to projects, agents, settings, terminals, and files, but **administrators cannot promote other users**. There is currently no limited user role: a new account has no Dockgeek access until promoted. Confirm the person's identity before granting access; the promoted user should sign in again (or reload) to establish an authorized connection.
+
+On upgrade, if there is exactly one administrator, that account becomes superadmin. If there are multiple existing administrators, no account is automatically selected; promotion remains unavailable until access is re-established with the offline `npm run reset-password` recovery procedure below. Recovery removes all existing admin grants and creates a new one-time claim URL, so plan to re-promote the intended administrators afterward.
 
 ## OIDC sign-in example (Pocket ID)
 
@@ -38,7 +40,7 @@ export default betterAuth({
 });
 ```
 
-Set `BETTER_AUTH_URL=https://dockgeek.example.com` and supply `POCKET_ID_CLIENT_ID` and `POCKET_ID_CLIENT_SECRET` privately (not in Git). Replace the discovery URL with your own Pocket ID issuer's URL. The [Pocket ID client instructions](https://pocket-id.org/docs/client-examples/blinko) describe the same callback and discovery pattern. To start sign-in, a custom UI can call `authClient.signIn.social({ provider: "pocket-id", callbackURL: "/" })` from Better Auth's client. Dockgeek's stock login page currently exposes **email/password only**, so setting the config alone does **not** add an OIDC login button. Retain email/password for admin bootstrap and recovery; do not remove it without implementing an alternative claim flow. An OIDC login creates a Better Auth user, but **does not grant Dockgeek administrator access**: the initial admin must still be claimed using the one-time `/setup?claim=...` URL while signed in. After bootstrap, an existing administrator can promote the OIDC account from **Settings → Security**. Do not expose an unapproved sign-in route as administrator access.
+Set `BETTER_AUTH_URL=https://dockgeek.example.com` and supply `POCKET_ID_CLIENT_ID` and `POCKET_ID_CLIENT_SECRET` privately (not in Git). Replace the discovery URL with your own Pocket ID issuer's URL. The [Pocket ID client instructions](https://pocket-id.org/docs/client-examples/blinko) describe the same callback and discovery pattern. To start sign-in, a custom UI can call `authClient.signIn.social({ provider: "pocket-id", callbackURL: "/" })` from Better Auth's client. Dockgeek's stock login page currently exposes **email/password only**, so setting the config alone does **not** add an OIDC login button. Retain email/password for admin bootstrap and recovery; do not remove it without implementing an alternative claim flow. An OIDC login creates a Better Auth user, but **does not grant Dockgeek administrator access**: the initial admin must still be claimed using the one-time `/setup?claim=...` URL while signed in. After bootstrap, the superadmin can promote the OIDC account from **Settings → Security**. Do not expose an unapproved sign-in route as administrator access.
 
 ## Recover administrator access
 
@@ -51,4 +53,4 @@ docker compose run --rm --no-deps dockgeek npm run reset-password
 docker compose up -d
 ```
 
-Open the claim URL printed by the recovery command within 15 minutes. This resets the administrator claim, **not** an existing Better Auth account password. Existing sessions cannot access Dockgeek until an admin claims the instance again. Keep the printed link private.
+Open the claim URL printed by the recovery command within 15 minutes. This resets the administrator claim, **not** an existing Better Auth account password. It removes existing administrator and superadmin grants. Existing sessions cannot access Dockgeek until a new superadmin claims the instance again. Keep the printed link private.
