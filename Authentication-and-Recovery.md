@@ -18,6 +18,7 @@ On upgrade, if there is exactly one administrator, that account becomes superadm
 ## OIDC sign-in example (Pocket ID)
 
 Dockgeek uses [Better Auth](https://www.better-auth.com/). Unlike upstream Dockge, Dockgeek can load a custom Better Auth configuration via `BETTER_AUTH_CONFIG`. [Better Auth's Generic OAuth plugin](https://better-auth.com/docs/plugins/generic-oauth) supports OIDC discovery; OIDC discovery, sign-in, callback, and session creation have been tested with a local Pocket ID 2.7.0 instance and Dockgeek's installed Better Auth version.
+
 Create a Pocket ID OIDC client with redirect URI `https://dockgeek.example.com/api/auth/callback/pocket-id` and copy its client ID and secret. Mount a custom config inside the Dockgeek container (for example `/app/pocket-id-auth.ts`) and set `BETTER_AUTH_CONFIG=/app/pocket-id-auth.ts`. In that file, use:
 
 ```ts
@@ -40,7 +41,9 @@ export default betterAuth({
 });
 ```
 
-Set `BETTER_AUTH_URL=https://dockgeek.example.com` and supply `POCKET_ID_CLIENT_ID` and `POCKET_ID_CLIENT_SECRET` privately (not in Git). Replace the discovery URL with your own Pocket ID issuer's URL. Keep the `email` scope: without it Pocket ID does not return the email required to create a Better Auth user. The [Pocket ID client instructions](https://pocket-id.org/docs/client-examples/blinko) describe the same callback and discovery pattern. To start sign-in, a custom UI can call `authClient.signIn.social({ provider: "pocket-id", callbackURL: "/" })` from Better Auth's client. Dockgeek's stock login page currently exposes **email/password only**, so setting the config alone does **not** add an OIDC login button. Retain email/password for admin bootstrap and recovery; do not remove it without implementing an alternative claim flow. An OIDC login creates a Better Auth user, but **does not grant Dockgeek administrator access**: the initial admin must still be claimed using the one-time `/setup?claim=...` URL while signed in. After bootstrap, the superadmin can promote the OIDC account from **Settings → Security**. Do not expose an unapproved sign-in route as administrator access.
+Set `BETTER_AUTH_URL=https://dockgeek.example.com` and provide `POCKET_ID_CLIENT_ID` and `POCKET_ID_CLIENT_SECRET` privately (not in Git). Replace the discovery URL with your Pocket ID issuer's URL. Keep the `email` scope; Better Auth needs the returned email to create a user. The [Pocket ID client instructions](https://pocket-id.org/docs/client-examples/blinko) describe the callback and discovery pattern.
+
+To start sign-in, a custom UI can call `authClient.signIn.social({ provider: "pocket-id", callbackURL: "/" })`. The stock login page has no OIDC button, so the configuration alone does not make OIDC sign-in available there. An OIDC user has no Dockgeek administrator access by default. While signed in, the first user can claim it through the one-time `/setup?claim=...` URL; afterward, the superadmin can promote users in **Settings → Security**.
 
 ## Recover administrator access
 
