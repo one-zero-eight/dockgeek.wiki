@@ -13,7 +13,7 @@
 - [Working with Projects](Working-with-Projects) — discover, edit, start, and inspect Compose projects and their containers.
   - [Project layout](Working-with-Projects#project-layout)
   - [Edit project files](Working-with-Projects#edit-project-files)
-  - [GitOps for project files](Working-with-Projects#gitops-for-project-files)
+  - [Sync project files to Git](Working-with-Projects#sync-project-files-to-git)
   - [YAML and JSON schema checks](Working-with-Projects#yaml-and-json-schema-checks)
 - [File Manager](File-Manager) — enable access to a restricted, explicitly mounted directory.
 - [Multiple Hosts](Multiple-Hosts) — connect other Docker hosts using agent credentials.
