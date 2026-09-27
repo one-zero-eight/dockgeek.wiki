@@ -1,11 +1,24 @@
-# Dockgeek v2 wiki
+# Dockgeek
 
-Welcome to the [Dockgeek](https://github.com/one-zero-eight/dockgeek) wiki. Dockgeek manages Docker Compose projects as ordinary files on your host.
+**Manage Docker Compose projects from your browser, without giving up your Compose files.** Dockgeek keeps projects in directories on your host, so you can work with them in the UI or continue using `docker compose` directly.
 
-- [Install Dockgeek v2](https://github.com/one-zero-eight/dockgeek#quick-start): `ghcr.io/one-zero-eight/dockgeek:2.0.0` (or the moving v2 tag `:2`), with deployment files under `/opt/dockgeek`.
-- [Migrate from Dockge](https://github.com/one-zero-eight/dockgeek#migrate-an-existing-dockge-installation): back up and retain persistent data and your user-owned project directory (often `/opt/stacks`); set `DOCKGEEK_PROJECTS_DIR` to its existing path unless explicitly moving it to `/opt/projects`. See the README for authentication continuity and data-path changes.
-- [Contribute](https://github.com/one-zero-eight/dockgeek/blob/master/CONTRIBUTING.md) or [report a vulnerability privately](https://github.com/one-zero-eight/dockgeek/security/advisories/new).
+## Start here
 
-## Attribution
+- **New installation?** Follow [How to Install](How-to-Install) to run Dockgeek with Docker Compose and claim your administrator account.
+- **Coming from Dockge?** Read [Migrate from Dockge](Migrate-from-Dockge) *before* changing data or projects mounts.
+- **Already running?** See [How to Update](How-to-Update), [Configuration](Configuration), or [Troubleshooting](Troubleshooting).
 
-This wiki was imported from the [Dockge wiki](https://github.com/louislam/dockge/wiki), originally authored by Louis Lam and its contributors. Its original git history is retained in this wiki repository. Dockgeek is distributed under the [MIT License](https://github.com/one-zero-eight/dockgeek/blob/master/LICENSE), including the original Copyright (c) 2023 Louis Lam notice.
+## Explore Dockgeek
+
+- [Working with Projects](Working-with-Projects) — discover, edit, start, and inspect Compose projects and their containers.
+- [File Manager](File-Manager) — enable access to a restricted, explicitly mounted directory.
+- [Multiple Hosts](Multiple-Hosts) — connect other Docker hosts using agent credentials.
+- [Authentication and Recovery](Authentication-and-Recovery) — administrator setup, secrets, and access recovery.
+
+The full guide list is in the sidebar. For a concise project overview, see the [README](https://github.com/one-zero-eight/dockgeek#readme).
+
+## Get involved
+
+Read the [development guide](Development) and [contribution guidelines](https://github.com/one-zero-eight/dockgeek/blob/master/CONTRIBUTING.md), or [report a bug](https://github.com/one-zero-eight/dockgeek/issues/new/choose). Please [report security vulnerabilities privately](https://github.com/one-zero-eight/dockgeek/security/advisories/new).
+
+<sub>This wiki was imported from the <a href="https://github.com/louislam/dockge/wiki">Dockge wiki</a>, originally authored by Louis Lam and contributors; its original git history is retained. Dockgeek is distributed under the <a href="https://github.com/one-zero-eight/dockgeek/blob/master/LICENSE">MIT License</a>, including the original Copyright (c) 2023 Louis Lam notice.</sub>
