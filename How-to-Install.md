@@ -2,9 +2,7 @@
 
 Dockgeek requires Docker Engine, Docker Compose V2, and access to a Docker socket.
 
-**Recommended:** run Docker in [rootless mode](Rootless-Docker) under a dedicated user, then mount that user’s socket into Dockgeek. That way Dockgeek does not get host root via `/var/run/docker.sock`. Full setup (including links to [official Docker rootless docs](https://docs.docker.com/engine/security/rootless/)): [Rootless Docker](Rootless-Docker).
-
-The short example below is the rootless layout. For a rootful socket install (not recommended), replace the socket mount with `/var/run/docker.sock:/var/run/docker.sock` and run Compose as root — understand that this grants Dockgeek root-equivalent host access.
+**Recommended:** [rootless Docker](Rootless-Docker) with a dedicated user. Mounting the rootful socket (`/var/run/docker.sock`) gives Dockgeek root-equivalent control of the host. Full rootless steps and [official Docker docs](https://docs.docker.com/engine/security/rootless/): [Rootless Docker](Rootless-Docker).
 
 ## Rootless install (recommended)
 
@@ -47,5 +45,43 @@ sudo -u dockgeek -H bash -lc '
 ```
 
 Open <http://localhost:5001>. On first start, the logs contain an administrator claim URL valid for 15 minutes. If it expires before anyone claims the instance, restart the service and check the logs again. Startup also logs whether Docker is rootless or rootful.
+
+## Rootful install (not recommended)
+
+Use this only if you cannot run rootless Docker. Access to `/var/run/docker.sock` is effectively host root for Dockgeek and anyone who compromises it. Prefer [Rootless Docker](Rootless-Docker) when possible.
+
+```bash
+mkdir -p /opt/dockgeek /opt/projects
+cd /opt/dockgeek
+```
+
+Create `/opt/dockgeek/compose.yaml`:
+
+```yaml
+services:
+  dockgeek:
+    image: ghcr.io/one-zero-eight/dockgeek:2.0.0
+    restart: unless-stopped
+    ports:
+      - "5001:5001"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./data:/app/dockgeek-data
+      - /opt/projects:/opt/projects
+    environment:
+      DOCKGEEK_DATA_DIR: /app/dockgeek-data
+      DOCKGEEK_PROJECTS_DIR: /opt/projects
+```
+
+**Important:** The projects path must be absolute and identical on both sides of the bind mount. If you already have projects elsewhere, keep that path instead of moving them implicitly. Only mount the directories you intend Dockgeek to access; Docker socket access grants extensive host control.
+
+```bash
+docker compose up -d
+docker compose logs dockgeek
+```
+
+Open <http://localhost:5001>. On first start, the logs contain an administrator claim URL valid for 15 minutes. If it expires before anyone claims the instance, run `docker compose restart dockgeek` and check the logs again. Startup will warn that Docker is rootful.
+
+## After install
 
 For existing installations, read [Migrate from Dockge](Migrate-from-Dockge) before changing volumes or directories. For settings such as the port and optional file manager, see [Configuration](Configuration).
