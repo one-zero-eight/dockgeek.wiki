@@ -14,7 +14,7 @@ sudo mkdir -p /opt/dockgeek /opt/projects
 sudo chown -R dockgeek:dockgeek /opt/dockgeek /opt/projects
 ```
 
-3. Create `/opt/dockgeek/compose.yaml` (replace `1000` with `id -u dockgeek` if different):
+3. Create `/opt/dockgeek/compose.yaml`:
 
 ```yaml
 services:
@@ -24,7 +24,9 @@ services:
     ports:
       - "5001:5001"
     volumes:
-      - /run/user/1000/docker.sock:/var/run/docker.sock
+      # Rootless daemon socket for the dedicated user (not /var/run/docker.sock).
+      # DOCKER_UID defaults to 1000; override with that user's id (`id -u`).
+      - /run/user/${DOCKER_UID:-1000}/docker.sock:/var/run/docker.sock
       - ./data:/app/dockgeek-data
       - /opt/projects:/opt/projects
     environment:
@@ -40,6 +42,7 @@ services:
 sudo -u dockgeek -H bash -lc '
   export XDG_RUNTIME_DIR=/run/user/$(id -u)
   export DOCKER_HOST=unix:///run/user/$(id -u)/docker.sock
+  export DOCKER_UID=$(id -u)
   cd /opt/dockgeek && docker compose up -d && docker compose logs dockgeek
 '
 ```

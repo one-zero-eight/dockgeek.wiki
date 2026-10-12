@@ -6,7 +6,7 @@ Dockgeek logs a warning when the connected daemon is not rootless. Mounting `/va
 
 ## Cannot connect to Docker / empty `docker ps` inside Dockgeek
 
-For rootless setups, mount `/run/user/<uid>/docker.sock` (not `/var/run/docker.sock`), keep `loginctl enable-linger` for that user, and run `docker compose` as that user with `DOCKER_HOST` set. Confirm `docker info` shows `rootless` under Security Options.
+For rootless setups, mount `/run/user/${DOCKER_UID:-1000}/docker.sock` (not `/var/run/docker.sock`), set `DOCKER_UID` to the dedicated user’s id (`id -u`), keep `loginctl enable-linger` for that user, and run `docker compose` as that user with `DOCKER_HOST` set. Confirm `docker info` shows `rootless` under Security Options.
 
 ## No projects appear
 

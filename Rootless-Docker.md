@@ -93,7 +93,7 @@ sudo mkdir -p /opt/dockgeek /opt/projects
 sudo chown -R dockgeek:dockgeek /opt/dockgeek /opt/projects
 ```
 
-Create `/opt/dockgeek/compose.yaml` (replace `1000` with `id -u dockgeek` if different):
+Create `/opt/dockgeek/compose.yaml`:
 
 ```yaml
 services:
@@ -103,8 +103,9 @@ services:
     ports:
       - "5001:5001"
     volumes:
-      # Rootless socket — NOT /var/run/docker.sock
-      - /run/user/1000/docker.sock:/var/run/docker.sock
+      # Rootless daemon socket for the dedicated user (not /var/run/docker.sock).
+      # DOCKER_UID defaults to 1000; override with that user's id (`id -u`).
+      - /run/user/${DOCKER_UID:-1000}/docker.sock:/var/run/docker.sock
       - ./data:/app/dockgeek-data
       - /opt/projects:/opt/projects
     environment:
@@ -118,6 +119,7 @@ Start Dockgeek **as the same user** that owns the rootless daemon:
 sudo -u dockgeek -H bash -lc '
   export XDG_RUNTIME_DIR=/run/user/$(id -u)
   export DOCKER_HOST=unix:///run/user/$(id -u)/docker.sock
+  export DOCKER_UID=$(id -u)
   cd /opt/dockgeek && docker compose up -d
 '
 ```
@@ -126,7 +128,7 @@ Open <http://localhost:5001>. On startup, Dockgeek logs whether it is connected 
 
 ## Notes and caveats
 
-- **Socket path:** Rootless socket is typically `/run/user/<uid>/docker.sock`, not `/var/run/docker.sock`.
+- **Socket path:** Rootless socket is typically `/run/user/<uid>/docker.sock`, not `/var/run/docker.sock`. Set Compose `DOCKER_UID` to that user’s id (`id -u`); bash `$UID` is often not exported to Compose, so the examples use `DOCKER_UID` instead.
 - **Published ports:** Rootless networking often uses `slirp4netns` / a userspace port driver. Privileged ports (&lt; 1024) and some network features differ from rootful Docker; see [Rootless mode known limitations](https://docs.docker.com/engine/security/rootless/#known-limitations).
 - **Bind mounts:** Paths in Compose files must be readable by the dedicated user. Keep projects under directories that user owns (for example `/opt/projects`).
 - **Extra user is required:** Do not run rootless Docker as root. The security model depends on a separate unprivileged account.
