@@ -1,5 +1,13 @@
 # Troubleshooting
 
+## Startup warns about rootful Docker
+
+Dockgeek logs a warning when the connected daemon is not rootless. Mounting `/var/run/docker.sock` grants root-equivalent host access. Switch to a dedicated user and rootless Docker; see [Rootless Docker](Rootless-Docker).
+
+## Cannot connect to Docker / empty `docker ps` inside Dockgeek
+
+For rootless setups, mount `/run/user/<uid>/docker.sock` (not `/var/run/docker.sock`), keep `loginctl enable-linger` for that user, and run `docker compose` as that user with `DOCKER_HOST` set. Confirm `docker info` shows `rootless` under Security Options.
+
 ## No projects appear
 
 Check `DOCKGEEK_PROJECTS_DIR` and confirm the host projects directory is bind-mounted at the **same absolute path** inside the container. Put each project in its own subdirectory with a Compose file. After adding projects on the host, click **Scan Projects Folder**. See [Working with Projects](Working-with-Projects).

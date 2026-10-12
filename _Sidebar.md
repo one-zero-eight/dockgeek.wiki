@@ -3,6 +3,7 @@
 
 ## Getting started
 
+- [Rootless Docker](https://github.com/one-zero-eight/dockgeek/wiki/Rootless-Docker) *(recommended)*
 - [How to Install](https://github.com/one-zero-eight/dockgeek/wiki/How-to-Install)
 - [How to Update](https://github.com/one-zero-eight/dockgeek/wiki/How-to-Update)
 - [Migrate from Dockge](https://github.com/one-zero-eight/dockgeek/wiki/Migrate-from-Dockge)
