@@ -4,12 +4,13 @@
 
 ## Start here
 
-- **New installation?** Prefer [Rootless Docker](Rootless-Docker) (dedicated user), then [How to Install](How-to-Install) to run Dockgeek and claim your administrator account.
+- **New installation?** Prefer Rootless Docker (dedicated user), then [How to Install](How-to-Install) to run Dockgeek and claim your administrator account.
 - **Coming from Dockge?** Read [Migrate from Dockge](Migrate-from-Dockge) *before* changing data or projects mounts.
 - **Already running?** See [How to Update](How-to-Update), [Configuration](Configuration), or [Troubleshooting](Troubleshooting).
 
 ## Explore Dockgeek
 
+- [How to Install](How-to-Install)
 - [Working with Projects](Working-with-Projects) — discover, edit, start, and inspect Compose projects and their containers.
   - [Project layout](Working-with-Projects#project-layout)
   - [Edit project files](Working-with-Projects#edit-project-files)
