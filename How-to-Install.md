@@ -84,7 +84,3 @@ docker compose logs dockgeek
 ```
 
 Open <http://localhost:5001>. On first start, the logs contain an administrator claim URL valid for 15 minutes. If it expires before anyone claims the instance, run `docker compose restart dockgeek` and check the logs again. Startup will warn that Docker is rootful.
-
-## After install
-
-For existing installations, read [Migrate from Dockge](Migrate-from-Dockge) before changing volumes or directories. For settings such as the port and optional file manager, see [Configuration](Configuration).
