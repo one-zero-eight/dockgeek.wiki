@@ -213,6 +213,26 @@ Inspect **both** local and remote refs and the Compose terminal before retrying.
 
 Check that the separate credential directory was persisted on the selected agent. Backing up only `/app/dockgeek-data` and the Git repository does not include these credentials or ignored project secrets. Restore the protected credential mount or re-enter a rotated secret in **Settings → Security**.
 
-## Verification scope
+## Live verification (2026-10-20)
 
-This guide was checked against the repository implementation, **15 passing GitOps tests**, and **14 passing authentication tests** on 2026-10-20. The GitOps suite covers repository layouts/worktrees, diffs, ignored files, index isolation, stale previews, credential permissions, delegated access, failed pushes, retry, and remote divergence. Its remote is a local test repository reached through a test SSH wrapper, and deployment is stubbed: it does not certify your live Git provider, SSH trust, token permissions, agent network, or Docker deployment. Validate those in a non-production project using the save/deploy flow above.
+The workflow was exercised against the private [live-test repository](https://github.com/dantetemplar/dockgeek-gitops-e2e-20261020) using actual GitHub HTTPS/SSH operations, Docker Compose, and two Dockgeek instances. The frontend/backend baseline was source commit `833bd63964f3487f490a26486786f2d412400253`, running with Node 24.14.1 in a local image, plus the agent-proxy correction described below. The browser and services were bound to loopback. The available daemon was **rootful**; this run is not a rootless-install certification.
+
+Verified successfully:
+
+- Browser administrator signup/claim, Compose editing, Git diff review showing ignored `.env`, confirmation, push, and a real HTTP response after Save & Up ([browser-created commit](https://github.com/dantetemplar/dockgeek-gitops-e2e-20261020/commit/f670b005497509305dec6da8129bbc4e3872a5bb)).
+- HTTPS token push and SSH push with a repository-scoped writable deploy key and strict host verification. SSH used `ssh://git@ssh.github.com:443/OWNER/REPO.git` because outbound port 22 was unavailable; obtain trusted host keys for `[ssh.github.com]:443` too.
+- Ignored `.env` stays local; ignored-only saves deploy without a commit; stale previews fail; file rename/delete and creating a new project commit/push correctly.
+- Invalid HTTPS credentials leave edits on disk but do not advance HEAD or deploy; a fresh preview succeeds after credentials are repaired.
+- A real Compose startup error occurs after the commit is pushed, and committing a correction restores the service. A concurrent external GitHub commit blocks further push/deployment until manual fast-forward recovery.
+- Credential directory/file modes are `0700`/`0600`, and credentials survive container recreation with their dedicated mount.
+- Two-instance agent connection; rejection without the separate proxy secret; rejection of agent-key-only GitOps; and, **after the proxy correction**, signed forwarded preview/push/deploy with an actual HTTP response ([agent-created commit](https://github.com/dantetemplar/dockgeek-gitops-e2e-20261020/commit/eab741fbc7165f5734ded40b7609e37ec39ee9d7)).
+
+### Findings and release caveats
+
+1. **The documented image tag was not available:** `docker pull ghcr.io/one-zero-eight/dockgeek:2.0.0` returned `manifest unknown`. Do not treat the installation example as deployable until the image is published. The live run used a local image with source mounted in, not this missing release artifact.
+2. **Agent GitOps had a real proxy-path bug at the baseline commit:** the outer socket proxy required a local admin before the target handler could verify a signed delegation. The local correction routes a signed-shaped agent request only to its authenticated endpoint's GitOps handler, where signature/payload/expiry/replay are still validated. This correction must be included in the code/image installed on the target; setting the shared secret alone does not fix an older image. The fix and regression test are local development changes, not a published release.
+3. **Match checkout and process ownership:** a checkout owned by host UID 1000 was rejected as dubious when Git ran as container root. The tested stand used `user: "1000:1001"`, the socket's supplementary group, and data/credential directories owned by that user. These IDs are host-specific. System/global Git config is disabled by the implementation, so a global `safe.directory` entry is not a reliable fix.
+4. **Compose success is not application readiness:** the deploy action runs `up -d`, not `up --wait`. A process that starts and then exits can still follow a successful save/deploy response. Independently inspect container health and the real application endpoint.
+5. **Git network commands have no application timeout:** an unreachable SSH endpoint can keep the repository's apply operation occupied until SSH exits. Prefer a reachable endpoint and diagnose networking before retrying; recovery can require restarting the owning instance, which also expires previews.
+
+After the proxy correction, **16 GitOps tests + 14 authentication tests passed**, as did targeted ESLint and `npm run check-ts`. The new regression covers the outer proxy plus the actual GitOps handler, including replay, wrong endpoint/action/payload, and forged signatures. The original unit suite alone did not catch the multi-instance bug; keep real provider and deployment checks in the release process.

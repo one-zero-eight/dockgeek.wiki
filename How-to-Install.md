@@ -2,6 +2,8 @@
 
 Dockgeek requires Docker Engine, Docker Compose V2, and access to a Docker socket.
 
+> **Image availability checked 2026-10-20:** pulling `ghcr.io/one-zero-eight/dockgeek:2.0.0` returned `manifest unknown`. The examples below describe the intended release tag; verify that it has been published before installing. The [live GitOps test](GitOps#live-verification-2026-10-20) used a local image with source, not this unavailable release artifact.
+
 **Recommended:** [rootless Docker](Rootless-Docker) with a dedicated user. Mounting the rootful socket (`/var/run/docker.sock`) gives Dockgeek root-equivalent control of the host. Full rootless steps and [official Docker docs](https://docs.docker.com/engine/security/rootless/): [Rootless Docker](Rootless-Docker).
 
 ## Rootless install (recommended)
