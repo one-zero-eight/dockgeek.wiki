@@ -128,7 +128,7 @@ Dockgeek supplies the secret noninteractively for its remote check and push. It 
 
 ### SSH deploy key
 
-Use a remote such as `git@github.com:OWNER/projects.git` and a dedicated deploy key granted **write access** to that repository. Enter the complete private key in the UI. The UI has no passphrase input; use a dedicated unencrypted key for this noninteractive setup, and protect its storage.
+Use a remote such as `git@github.com:OWNER/projects.git` and a dedicated deploy key granted **write access** to that repository. When switching the example checkout from HTTPS, run `git remote set-url origin git@github.com:OWNER/projects.git` as the checkout owner. Enter the complete private key in the UI. The UI has no passphrase input; use a dedicated unencrypted key for this noninteractive setup, and protect its storage.
 
 SSH uses `BatchMode=yes` and `StrictHostKeyChecking=yes`. Install a trusted `known_hosts` file in the owning container: accepting a host key interactively is not part of this workflow. Obtain and verify the host key against the Git provider's published fingerprints or another trusted channel; do not blindly trust `ssh-keyscan` output.
 
@@ -215,4 +215,4 @@ Check that the separate credential directory was persisted on the selected agent
 
 ## Verification scope
 
-This guide was checked against the repository implementation and its **15 passing GitOps tests** on 2026-10-20. The suite covers repository layouts/worktrees, diffs, ignored files, index isolation, stale previews, credential permissions, delegated access, failed pushes, retry, and remote divergence. Its remote is a local test repository reached through a test SSH wrapper, and deployment is stubbed: it does not certify your live Git provider, SSH trust, token permissions, agent network, or Docker deployment. Validate those in a non-production project using the save/deploy flow above.
+This guide was checked against the repository implementation, **15 passing GitOps tests**, and **14 passing authentication tests** on 2026-10-20. The GitOps suite covers repository layouts/worktrees, diffs, ignored files, index isolation, stale previews, credential permissions, delegated access, failed pushes, retry, and remote divergence. Its remote is a local test repository reached through a test SSH wrapper, and deployment is stubbed: it does not certify your live Git provider, SSH trust, token permissions, agent network, or Docker deployment. Validate those in a non-production project using the save/deploy flow above.
