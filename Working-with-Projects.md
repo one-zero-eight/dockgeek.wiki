@@ -32,6 +32,8 @@ Use **Save** to save your changes without running Compose, or **Save & Up** to s
 
 ## Sync project files to Git
 
+For the complete setup, HTTPS/SSH credentials, internal operation, multi-host configuration, and recovery, see **[GitOps: setup and operation](GitOps)**. This is an editor-driven save/commit/push workflow, not automatic pull-based deployment.
+
 Project files sync to Git when you save them from the **project editor**. Initialize a Git repository in `/opt/projects` (covering all projects) or in an existing individual project folder. Create an initial commit, configure a single HTTPS or SSH push remote, and set the branch's upstream before editing in Dockgeek. A new project can be created in Git only when `/opt/projects` itself is a repository. Before saving, prepare a `.gitignore` to keep secrets (such as `.env` and private keys) out of Git; review tracked files too, since ignoring a file already tracked does not remove it from the repository. Mount the repository's Git metadata (`.git` directory, or `.git` file and its linked worktree metadata) into the Dockgeek container along with the project files.
 
 To track only Compose files, place this `.gitignore` at the repository root (it also keeps the ignore rules themselves in Git):

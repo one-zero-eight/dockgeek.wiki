@@ -28,4 +28,8 @@ The file manager is off by default. Set `DOCKGEEK_FILE_MANAGER_ROOT` and mount a
 
 Check network access to the target URL, the key created in the target instance's **Security → Agent credentials** settings, and the target hostname and port associated with that key. See [Multiple Hosts](Multiple-Hosts).
 
+## Git save, push, or deployment fails
+
+See [GitOps troubleshooting and recovery](GitOps#troubleshooting-and-recovery). A failed push can leave files saved locally without advancing the branch or deploying. A later deployment failure can leave the commit already pushed. Inspect local/remote Git state and the Compose terminal before retrying; do not assume rollback or run a blind hard reset.
+
 For other problems, include relevant logs and reproduction steps in a [bug report](https://github.com/one-zero-eight/dockgeek/issues/new/choose). Report vulnerabilities [privately](https://github.com/one-zero-eight/dockgeek/security/advisories/new).

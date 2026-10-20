@@ -18,6 +18,13 @@ Set these environment variables on the `dockgeek` service in your Compose file. 
 
 See [File Manager](File-Manager) for an example. Each connected host needs its own configuration.
 
+## GitOps
+
+- `DOCKGEEK_GIT_CREDENTIALS_DIR`: repository credential storage on the instance that owns the checkout. Defaults to `~/.config/dockgeek/git-credentials`. Mount it persistently in a private, writable directory **outside** the projects and application data directories. Credentials are plaintext on disk, protected by directory/file permissions (`0700`/`0600`), and are not included in the application data backup.
+- `DOCKGEEK_GITOPS_PROXY_SECRET`: a separate shared secret of at least 32 bytes, required on both the primary and target instances for forwarded GitOps actions. Not required for a local administrator working directly on an instance. Do not reuse an agent key or `BETTER_AUTH_SECRET`.
+
+There is no GitOps enable variable: the project editor detects a repository at the projects root or directly in the project directory. See [GitOps](GitOps) for repository initialization, credential mounts, SSH host trust, and the save/push/deploy workflow.
+
 ## Authentication
 
 - `BETTER_AUTH_URL`: public origin used by authentication and administrator claim links; set this when the external URL differs from `http://localhost:5001`.

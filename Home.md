@@ -16,6 +16,7 @@
   - [Edit project files](Working-with-Projects#edit-project-files)
   - [Sync project files to Git](Working-with-Projects#sync-project-files-to-git)
   - [YAML and JSON schema checks](Working-with-Projects#yaml-and-json-schema-checks)
+- [GitOps](GitOps) — set up the repository, HTTPS/SSH credentials, review/commit/push/deploy workflow, and recover from failures.
 - [File Manager](File-Manager) — enable access to a restricted, explicitly mounted directory.
 - [Multiple Hosts](Multiple-Hosts) — connect other Docker hosts using agent credentials.
 - [Authentication and Recovery](Authentication-and-Recovery) — administrator setup, secrets, and access recovery.
