@@ -1,6 +1,6 @@
 # GitOps: setup and operation
 
-Dockgeek can save project-editor changes to a Git repository and optionally deploy them after the push succeeds. This guide covers the implementation in **Dockgeek 2.0.0**, the fork of Dockge maintained in this repository; do not assume upstream Dockge has the same feature.
+Dockgeek can save project-editor changes to a Git repository and optionally deploy them after the push succeeds. This guide covers the implementation in **Dockgeek 2.0.0**.
 
 **This is an editor-driven Git workflow, not a pull-based GitOps controller.** There is no automatic clone, pull, webhook deployment, periodic reconciliation, or automatic rollback. A commit pushed from your laptop does not deploy itself. Dockgeek uses the existing checkout on the Docker host.
 
